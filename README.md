@@ -2,12 +2,12 @@
 
 # Mohammed Rashid
 
-Data engineer at **[MA Financial Group](https://mafinancial.com/)**, a global alternative
-asset manager, based in Australia. I build the pipelines and warehouse infrastructure that
-investment teams rely on — and after hours I'm building a system that turns written
+Data engineer at [MA Financial Group](https://mafinancial.com/), a global alternative
+asset manager, based in Australia. I build the pipelines and warehouse infrastructure
+that investment teams rely on. After hours I'm building a system that turns written
 investment rules into software that runs them.
 
-Most of my work lives at the seam between **data engineering and finance**: making data
+Most of my work sits at the seam between data engineering and finance: making data
 trustworthy enough that someone is willing to make a decision on it.
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -33,93 +33,85 @@ trustworthy enough that someone is willing to make a decision on it.
 
 ---
 
-## What I'm doing now
+## Currently
 
-- 🏦 **Data engineering at MA Financial Group** — pipelines, modelling and warehouse
-  infrastructure in private credit, real estate and hospitality.
-- 🤖 **Building [Mutual AI](https://mutual-ai.fyi)** — investment philosophies compiled
-  into rules a machine can run and audit. More below.
-- 📚 **Studying machine learning** — currently working through
-  [Machine Learning with Python](https://www.coursera.org/learn/machine-learning-with-python)
-  (IBM, on Coursera), heading toward deep learning.
-- 📈 **Learning finance properly** — valuation, balance-sheet analysis and portfolio
-  construction, mostly by implementing them.
+Data engineering at MA Financial Group, across pipelines, modelling and warehouse
+infrastructure in private credit, real estate and hospitality.
+
+Building [Mutual AI](https://mutual-ai.fyi), described below.
+
+Studying machine learning through
+[Machine Learning with Python](https://www.coursera.org/learn/machine-learning-with-python)
+(IBM, on Coursera), working toward deep learning, and learning finance the practical way
+by implementing valuation, balance-sheet analysis and portfolio construction rather than
+only reading about them.
 
 ---
 
-## 🧪 Mutual AI — [mutual-ai.fyi](https://mutual-ai.fyi)
+## Mutual AI
 
-> *Rules in. A fund opened. The record in public.*
+[mutual-ai.fyi](https://mutual-ai.fyi)
 
-An investment philosophy — Benjamin Graham's criteria for the defensive investor, say — is
+An investment philosophy, say Benjamin Graham's criteria for the defensive investor, is
 a set of rules written in plain English. Mutual AI compiles one into a specification the
-platform can actually execute, then runs it every trading day: ingest market data, screen
-on **point-in-time filings**, research the survivors against their own documents, record a
-probabilistic judgement on each, construct a portfolio **deterministically**, paper trade
-it, and explain every pick.
+platform can execute, then runs it every trading day: ingest market data, screen on
+point-in-time filings, research the survivors against their own documents, record a
+probabilistic judgement on each, construct a portfolio deterministically, paper trade
+it, and explain every pick. Each published philosophy gets a named $10,000 simulated
+fund that trades those rules in public and writes up what it did.
 
-Every published philosophy gets a named **$10,000 simulated fund** that trades those rules
-in public and writes up what it did.
+The constraints are the part I find interesting. A language model reads filings and
+answers questions about them; it does not set weights, decide qualification or send
+orders. Fund ledgers are append-only. Records are measured forward from the day a fund
+opened and are never backfilled. No money is pooled, held or managed for anyone.
 
-**The constraints are the interesting part.** A language model reads filings and answers
-questions about them — it does not set weights, decide qualification or send orders. Fund
-ledgers are append-only. Records are measured forward from the day a fund opened and are
-**never backfilled**. No money is pooled, held or managed for anyone.
+The public site currently runs in fixture mode, meaning prices and fundamentals are
+synthetic and generated for demonstration, so no figure on it describes a real company
+and no fund has a measured track record yet.
 
-> ⚠️ The public site currently runs in **fixture mode** — prices and fundamentals are
-> synthetic and generated for demonstration, so no figure on it describes a real company,
-> and no fund has a measured track record yet.
+Built with a TypeScript monorepo (pnpm and Turborepo), Next.js, PostgreSQL with
+pgvector, Drizzle ORM, BullMQ on Redis, Clerk, S3-compatible object storage, ECharts and
+Docker Compose, tested with Vitest, Playwright and fast-check for property-based tests,
+and documented in 17 architecture decision records.
 
-**Built with** — TypeScript monorepo (pnpm + Turborepo) · Next.js · PostgreSQL + pgvector ·
-Drizzle ORM · BullMQ on Redis · Clerk · S3-compatible object storage · ECharts · Docker
-Compose · Vitest, Playwright and fast-check for property-based testing · 17 architecture
-decision records.
-
-*Source is private — happy to walk through the architecture.*
+The source is private. Happy to walk through the architecture.
 
 ---
 
-## 📦 Selected work
+## Selected work
 
 | Project | What it is |
 | --- | --- |
-| **[azure_dbt_core](https://github.com/RashidCodes/azure_dbt_core)** | Runs **dbt-core on Azure Container App Jobs** — Terraform-managed, with Blob Storage, Container Registry, Azure DevOps and Snowflake as the warehouse. A starting point for teams adopting dbt-core. |
-| **[dbt_clean](https://github.com/RashidCodes/dbt_clean)** | Finds and drops the orphaned materialised models dbt development leaves behind in a Snowflake target database. Role-aware, with a confirmation step before anything is dropped. |
-| **[manage-snowflake-roles-with-tf](https://github.com/RashidCodes/manage-snowflake-roles-with-tf)** | Managing **Snowflake with Terraform**: users, team roles and access roles, databases, schemas and warehouses — with key-pair auth for the Terraform service user. |
-| **[mini-dbt](https://github.com/RashidCodes/mini-dbt)** | dbt-style project structure as a plain bash script, for when your organisation won't let you install dbt. Targets `sqlcmd` / SQL Server. |
-| **[Azure-SQL-CICD](https://github.com/RashidCodes/Azure-SQL-CICD)** | A CI/CD process for Azure SQL and SQL Server database projects, using `sqlpackage` and Docker — plus notes on managing VSDB projects. |
-| **[EEG-Analysis](https://github.com/RashidCodes/EEG-Analysis)** | My master's thesis: predicting **depth of anaesthesia from EEG** with a support vector machine. Collection, preprocessing, feature extraction and selection, modelling, evaluation — each branch is an incremental model. |
+| [azure_dbt_core](https://github.com/RashidCodes/azure_dbt_core) | Runs dbt-core on Azure Container App Jobs, managed with Terraform, using Blob Storage, Container Registry, Azure DevOps and Snowflake as the warehouse. A starting point for teams adopting dbt-core. |
+| [dbt_clean](https://github.com/RashidCodes/dbt_clean) | Finds and drops the orphaned materialised models that dbt development leaves behind in a Snowflake target database. Role-aware, with a confirmation step before anything is dropped. |
+| [manage-snowflake-roles-with-tf](https://github.com/RashidCodes/manage-snowflake-roles-with-tf) | Managing Snowflake with Terraform: users, team roles and access roles, databases, schemas and warehouses, with key-pair auth for the Terraform service user. |
+| [mini-dbt](https://github.com/RashidCodes/mini-dbt) | dbt-style project structure as a plain bash script, for when your organisation will not let you install dbt. Targets `sqlcmd` and SQL Server. |
+| [Azure-SQL-CICD](https://github.com/RashidCodes/Azure-SQL-CICD) | A CI/CD process for Azure SQL and SQL Server database projects using `sqlpackage` and Docker, with notes on managing VSDB projects. |
+| [EEG-Analysis](https://github.com/RashidCodes/EEG-Analysis) | Master's thesis: predicting depth of anaesthesia from EEG with a support vector machine. Collection, preprocessing, feature extraction and selection, modelling and evaluation, with each branch an incremental model. |
 
-Earlier work includes ELT pipelines for [crypto](https://github.com/RashidCodes/project-one)
-and [stock trades](https://github.com/RashidCodes/stocks-etl), a
-[dockerised ELT pipeline](https://github.com/RashidCodes/dvdrental) for a DVD rental store,
-and [data warehousing with SQL Server](https://github.com/RashidCodes/DataWareHousing).
+Earlier work includes ELT pipelines for
+[crypto](https://github.com/RashidCodes/project-one) and
+[stock trades](https://github.com/RashidCodes/stocks-etl), a
+[containerised ELT pipeline](https://github.com/RashidCodes/dvdrental) for a DVD rental
+store, and [data warehousing with SQL Server](https://github.com/RashidCodes/DataWareHousing).
 
 ---
 
-## 🛠️ Toolbox
+## Toolbox
 
 | | |
 | --- | --- |
-| **Languages** | TypeScript, Python, SQL (T-SQL), Bash, R |
-| **Data** | dbt, Snowflake, PostgreSQL (+ pgvector), SQL Server, Dagster, Airflow, Redis |
-| **Cloud & infra** | Azure (Container Apps, Blob Storage, Functions, ACR), Terraform, Docker, GitHub Actions, Azure DevOps |
-| **Application** | Next.js, React, Node.js, Drizzle ORM, BullMQ |
-| **Testing** | pytest, Vitest, Playwright, fast-check |
+| Languages | TypeScript, Python, SQL (T-SQL), Bash |
+| Data | dbt, Snowflake, PostgreSQL (with pgvector), SQL Server, Dagster, Airflow, Redis |
+| Cloud and infrastructure | Azure (Container Apps, Blob Storage, Functions, ACR), Terraform, Docker, GitHub Actions, Azure DevOps |
+| Application | Next.js, React, Node.js, Drizzle ORM, BullMQ |
+| Testing | pytest, Vitest, Playwright, fast-check |
 
 ---
 
-## 🔗 Elsewhere
+## Elsewhere
 
-- 💼 **LinkedIn** — [rashid-mohammed](https://www.linkedin.com/in/rashid-mohammed-1a19a6179/)
-- ✍️ **Blog** — [kingmoh.hashnode.dev](https://kingmoh.hashnode.dev/)
-- 📊 **Tableau Public** — [rashid.mohammed6565](https://public.tableau.com/app/profile/rashid.mohammed6565)
-- 📫 **Email** — rasheed.rmoh@gmail.com
-
----
-
-<p align="left">
-  <img src="https://komarev.com/ghpvc/?username=RashidCodes&style=for-the-badge&color=0078D4&label=Profile+views" alt="Profile views" />
-  <img src="https://img.shields.io/github/followers/RashidCodes?style=for-the-badge&logo=github&label=Followers&color=181717" alt="GitHub followers" />
-  <img src="https://img.shields.io/github/stars/RashidCodes?style=for-the-badge&logo=github&label=Stars&color=181717" alt="Total stars" />
-</p>
+- LinkedIn: [rashid-mohammed](https://www.linkedin.com/in/rashid-mohammed-1a19a6179/)
+- Blog: [kingmoh.hashnode.dev](https://kingmoh.hashnode.dev/)
+- Tableau Public: [rashid.mohammed6565](https://public.tableau.com/app/profile/rashid.mohammed6565)
+- Email: rasheed.rmoh@gmail.com
